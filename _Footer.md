@@ -1,0 +1,2 @@
+| <img src="https://oddslingers.com/static/images/logo-black.png" width="45px"/> | [Github](https://github.com/Monadical-SAS/oddslingers.poker) | [CircleCI](https://circleci.com/gh/pirate/blitzka) | [Sentry](https://sentry.io/blitzka/blitzka/) | <a href="https://monadical.com/" target="_blank"><img src="https://monadical.com/static/core/img/logo@2x.png" width="50px"/></a>  |
+| - | ------------- | ------------- | ------------- | - |

@@ -37,7 +37,7 @@ except Exception as e:
 Example usage in iPython/bpython:
 
 ```bash
-cd ~/projects/oddslingers.poker/core/ui
+cd ~/projects/poker-game/core/ui
 pip install --upgrade bpython ipython
 bpython
 >>>User.objects.all()

@@ -45,17 +45,17 @@ The nginx service defined in the compose file is as follows:
       - "django"
     volumes:
       - ./etc/nginx:/etc/nginx
-      - ./data/certs:/opt/oddslingers.poker/data/certs
-      - ./core:/opt/oddslingers.poker/core
+      - ./data/certs:/opt/poker-game/data/certs
+      - ./core:/opt/poker-game/core
 ```
 
 In the nginx service definition we can notice the [volume](https://docs.docker.com/compose/compose-file/#volume-configuration-reference) mappings are linked to a directory in the project root. 
 
 For example, 
 
-- /etc/nginx is mapped to /opt/oddslingers.poker/etc/nginx.
-- /opt/oddslingers.poker/data/certs is mapped to the same directory in the host system.
-- The same applies to /opt/oddslingers.poker/core
+- /etc/nginx is mapped to /opt/poker-game/etc/nginx.
+- /opt/poker-game/data/certs is mapped to the same directory in the host system.
+- The same applies to /opt/poker-game/core
 
 Th django service depends on postgres and redis services.
 
@@ -66,7 +66,7 @@ Th django service depends on postgres and redis services.
       context: .
       dockerfile: ./Dockerfile
     image: oddslingers:django_base
-    working_dir: /opt/oddslingers.poker/core/
+    working_dir: /opt/poker-game/core/
     command: ./manage.py runserver 0.0.0.0:8000
     stdin_open: true
     tty: true
@@ -83,8 +83,8 @@ Th django service depends on postgres and redis services.
     expose: 
       - 8000
     volumes:
-      - ./data:/opt/oddslingers.poker/data
-      - ./core:/opt/oddslingers.poker/core
+      - ./data:/opt/poker-game/data
+      - ./core:/opt/poker-game/core
 ```
 
 Django service uses a custom image based on a python3.7. The docker-compose building process basically replicates the two first steps of the [[Manual setup]] and it tags the image as `oddslingers:django_base`. This image installs the different Django and python requirements for running oddslingers. 
@@ -102,8 +102,8 @@ docker-compose build
 ### Run all Oddslingers stack with docker-compose
 
 ```bash
-git clone https://github.com/Monadical-SAS/oddslingers.poker.git
-cd oddslingers.poker
+git clone https://github.com/React-Guru-Org/poker-game.git
+cd poker-game
 
 # Add to /etc/hosts  ->   127.0.0.1    oddslingers.l 
 
@@ -161,13 +161,13 @@ This config file basically use the command "docker-compose up" to start the stac
 [program:oddslingers]
 priority=1
 command=docker-compose up
-directory=/opt/oddslingers.poker/
+directory=/opt/poker-game/
 autorestart=true
 startretries=3
 stopwaitsecs=10
 stopasgroup=true
-stderr_logfile=/opt/oddslingers.poker/data/logs/docker-compose.err.log
-stdout_logfile=/opt/oddslingers.poker/data/logs/docker-compose.out.log
+stderr_logfile=/opt/poker-game/data/logs/docker-compose.err.log
+stdout_logfile=/opt/poker-game/data/logs/docker-compose.out.log
 ```
 
 Later, you will be able to manage this like you manage other supervisor services:
@@ -192,8 +192,8 @@ If you don't want to manage the stack as a supervisor task but you require that 
       - "django"
     volumes:
       - ./etc/nginx:/etc/nginx
-      - ./data/certs:/opt/oddslingers.poker/data/certs
-      - ./core:/opt/oddslingers.poker/core
+      - ./data/certs:/opt/poker-game/data/certs
+      - ./core:/opt/poker-game/core
 
   postgres:
     image: postgres:12-alpine

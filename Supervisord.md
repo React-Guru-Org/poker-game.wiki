@@ -38,19 +38,19 @@ Let's check every option for the postgres service:
 * **startretries:** A process is considered failed when the number of attempts for restarting is more than this option.
 * **stopwaitsecs:** This is the time period that supervisor wait to stop a service in a aggressive way when it has tried to stop before.
 * **stopasgroup:** This option enable supervisor sends a stop signal to the whole process group. It prevents orphaned processes.
-* **stderr_logfile:** This file store the error outputs for the program. Oddslingers store one file for every program in the /opt/oddslingers.poker/data/logs folder.
-* **stdout_logfile:** This file store the normal outputs for the program. Oddslingers store one file for every program in the /opt/oddslingers.poker/data/logs folder.
+* **stderr_logfile:** This file store the error outputs for the program. Oddslingers store one file for every program in the /opt/poker-game/data/logs folder.
+* **stdout_logfile:** This file store the normal outputs for the program. Oddslingers store one file for every program in the /opt/poker-game/data/logs folder.
 ```python
 [program:postgres]
 user=postgres
 priority=2
-command=/usr/lib/postgresql/12/bin/postgres -D /opt/oddslingers.poker/data/postgres
+command=/usr/lib/postgresql/12/bin/postgres -D /opt/poker-game/data/postgres
 autorestart=true
 startretries=3
 stopwaitsecs=10
 stopasgroup=true
-stderr_logfile=/opt/oddslingers.poker/data/logs/postgres.err.log
-stdout_logfile=/opt/oddslingers.poker/data/logs/postgres.out.log
+stderr_logfile=/opt/poker-game/data/logs/postgres.err.log
+stdout_logfile=/opt/poker-game/data/logs/postgres.out.log
 ```
 
 This is another program that runs a django process. It is similar to the last example but this includes another option called environment.
@@ -60,23 +60,23 @@ This is another program that runs a django process. It is similar to the last ex
 ```python
 [program:django]
 priority=6
-command=/opt/oddslingers.poker/core/.venv/bin/python manage.py runworker
-directory=/opt/oddslingers.poker/core
+command=/opt/poker-game/core/.venv/bin/python manage.py runworker
+directory=/opt/poker-game/core
 autostart=false
 autorestart=true
 startretries=3
 stopasgroup=true
-stderr_logfile=/opt/oddslingers.poker/data/logs/http-worker.err.log
-stdout_logfile=/opt/oddslingers.poker/data/logs/http-worker.out.log
-environment=DJANGO_SETTINGS_MODULE="oddslingers.settings",ODDSLINGERS_ENV='DEV',PATH="/opt/oddslingers.poker/core/.venv/bin:%(ENV_PATH)s",
+stderr_logfile=/opt/poker-game/data/logs/http-worker.err.log
+stdout_logfile=/opt/poker-game/data/logs/http-worker.out.log
+environment=DJANGO_SETTINGS_MODULE="oddslingers.settings",ODDSLINGERS_ENV='DEV',PATH="/opt/poker-game/core/.venv/bin:%(ENV_PATH)s",
 ```
 For django program at this case is important pass oddslingers module settings (DJANGO_SETTINGS_MODULE), the kind of environment (ODDSLINGERS_ENV) and finally the python virtual env path (PATH).
 
 Supervisor config file has another section to define groups. A [group](http://supervisord.org/configuration.html#group-x-section-settings) could be defined as a set of homogeneus programs. For oddslingers, the programs are grouped in 3 sets according to [[Layers of the Stack]].
 
-* **oddslingers.poker** group are services always are running.
+* **poker-game** group are services always are running.
 ```python
-[group:oddslingers.poker]
+[group:poker-game]
 programs=nginx,postgres,redis
 ```
 
@@ -112,13 +112,13 @@ For example:
 
 ```bash
 # start nginx
-supervisorctl start oddslingers.poker:nginx
+supervisorctl start poker-game:nginx
 # stop nginx
-supervisorctl stop oddslingers.poker:nginx
+supervisorctl stop poker-game:nginx
 # restart postgres
-supervisorctl restart oddslingers.poker:postgres
-# stop oddslingers.poker group
-supervisorctl restart oddslingers.poker:*
+supervisorctl restart poker-game:postgres
+# stop poker-game group
+supervisorctl restart poker-game:*
 # start oddslingers-bg group
 supervisorctl start oddslingers-bg:*
 # restart all the services

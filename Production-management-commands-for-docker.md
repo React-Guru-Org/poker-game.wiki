@@ -4,17 +4,17 @@ If you are using them in a staging or beta environment you can use docker-compos
 
 ```bash
 # To deploy
-cd /opt/oddslingers.poker
+cd /opt/poker-game
 git pull origin <your-branch>
 
 # Restarting the platform
-supctl stop oddslingers.poker
-supctl start oddslingers.poker
+supctl stop poker-game
+supctl start poker-game
 # or
-supctl restart oddslingers.poker
+supctl restart poker-game
 
 # Checking the services status
-cd /opt/oddslingers.poker
+cd /opt/poker-game
 docker-compose -f docker-compose.prod.yml ps    
 
 # Checking if a cloudflare domain is working

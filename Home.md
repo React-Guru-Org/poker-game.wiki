@@ -1,6 +1,3 @@
-
-♦️🃁♠️🂡♥️🂱♣️🃑♦️🃁♠️🂡♥️🂱♣️🃑♦️🃁♠️🂡♥️🂱♣️🃑♦️🃁♠️🂡♥️🂱♣️🃑♦️🃁♠️🂡♥️🂱♣️🃑♦️🃁♠️🂡♥️🂱♣️🃑<br>
-♥️🂱♣️🃑♦️🃁♠️🂡♥️🂱♣️🃑♦️🃁♠️🂡♥️🂱♣️🃑♦️🃁♠️🂡♥️🂱♣️🃑♦️🃁♠️🂡♥️🂱♣️🃑♦️🃁♠️🂡♥️🂱♣️🃑♦️🃁♠️🂡
 # Oddslingers
 
 <img src="https://labs.oddslingers.com/static/oddslingers.png" alt="Oddslingers logo"/>
@@ -15,8 +12,8 @@ Welcome to the Oddslingers documentation!
 ## Quickstart
 
   ```bash
-git clone https://github.com/Monadical-SAS/oddslingers.poker.git
-cd oddslingers.poker
+git clone https://github.com/React-Guru-Org/poker-game.git
+cd poker-game
 
 # Add to /etc/hosts  ->   127.0.0.1    oddslingers.l 
 
@@ -70,22 +67,22 @@ You can get more information about docker-compose running in [[Docker Compose]] 
 
 ## Getting Started:
 
- - [Setup: Dev](https://github.com/Monadical-SAS/oddslingers.poker/wiki/Setup:-Dev)
- - [Layers of the Stack](https://github.com/Monadical-SAS/oddslingers.poker/wiki/Layers-of-the-Stack)
- - [Quickstart & Common Tasks](https://github.com/Monadical-SAS/oddslingers.poker/wiki/Common-Tasks)
+ - [Setup: Dev](https://github.com/React-Guru-Org/poker-game/wiki/Setup:-Dev)
+ - [Layers of the Stack](https://github.com/React-Guru-Org/poker-game/wiki/Layers-of-the-Stack)
+ - [Quickstart & Common Tasks](https://github.com/React-Guru-Org/poker-game/wiki/Common-Tasks)
 
 ## Getting into it:
- - [Project Directory Structure](https://github.com/Monadical-SAS/oddslingers.poker/wiki/Folder-Locations)
- - [Configuration](https://github.com/Monadical-SAS/oddslingers.poker/wiki/Configuration)
- - [Running Tests & Linters](https://github.com/Monadical-SAS/oddslingers.poker/wiki/Running-Tests)
- - [Dependency Documentation](https://github.com/Monadical-SAS/oddslingers.poker/wiki/Dependency-Documentation)
- - [Debugging & Profiling Tools](https://github.com/Monadical-SAS/oddslingers.poker/wiki/Debugging-and-Profiling)
- - [Git Flow & Making Pull Requests](https://github.com/Monadical-SAS/oddslingers.poker/wiki/Git-Flow)
- - [Deploying](https://github.com/Monadical-SAS/oddslingers.poker/wiki/Production-Environment#common-tasks)
- - [Style Guide](https://github.com/Monadical-SAS/oddslingers.poker/wiki/Style-Guide)
+ - [Project Directory Structure](https://github.com/React-Guru-Org/poker-game/wiki/Folder-Locations)
+ - [Configuration](https://github.com/React-Guru-Org/poker-game/wiki/Configuration)
+ - [Running Tests & Linters](https://github.com/React-Guru-Org/poker-game/wiki/Running-Tests)
+ - [Dependency Documentation](https://github.com/React-Guru-Org/poker-game/wiki/Dependency-Documentation)
+ - [Debugging & Profiling Tools](https://github.com/React-Guru-Org/poker-game/wiki/Debugging-and-Profiling)
+ - [Git Flow & Making Pull Requests](https://github.com/React-Guru-Org/poker-game/wiki/Git-Flow)
+ - [Deploying](https://github.com/React-Guru-Org/poker-game/wiki/Production-Environment#common-tasks)
+ - [Style Guide](https://github.com/React-Guru-Org/poker-game/wiki/Style-Guide)
 
 ## The heart of it:
- - [Game Engine Documentation](https://github.com/Monadical-SAS/oddslingers.poker/wiki/Game-Engine)
+ - [Game Engine Documentation](https://github.com/React-Guru-Org/poker-game/wiki/Game-Engine)
 
 
 

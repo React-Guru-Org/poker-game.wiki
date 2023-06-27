@@ -3,8 +3,8 @@
 ```bash
 # Clone the code in your /opt directory
 cd ~
-git clone https://github.com/Monadical-SAS/oddslingers.poker
-sudo mv oddslingers.poker /opt
+git clone https://github.com/React-Guru-Org/poker-game
+sudo mv poker-game /opt
 ```
 
 ## Set environment variables
@@ -13,7 +13,7 @@ sudo mv oddslingers.poker /opt
 # Become root
 sudo su -
 # For Bash: add this line to ~/.bashrc or ~/.bash_profile
-PATH=/opt/oddslingers.poker/bin:./node_modules/.bin:$PATH
+PATH=/opt/poker-game/bin:./node_modules/.bin:$PATH
 ```
 
 ```bash
@@ -26,7 +26,7 @@ export POSTGRES_DB=oddslingers
 Run the script setup-dev-ubuntu as root.
 
 ```bash
-cd /opt/oddslingers.poker/bin
+cd /opt/poker-game/bin
 # Set `POSTGRES_HOST` to `localhost` in `./env/dev.env` file.
 ./setup-dev-ubuntu # or ./setup-dev-mac
 ```
@@ -36,7 +36,7 @@ You can start oddslingers now by management command.
 
 ```bash
 # For Bash: add this line to ~/.bashrc or ~/.bash_profile
-PATH=/opt/oddslingers.poker/bin:./node_modules/.bin:$PATH
+PATH=/opt/poker-game/bin:./node_modules/.bin:$PATH
 
 oddslingers start
 ```

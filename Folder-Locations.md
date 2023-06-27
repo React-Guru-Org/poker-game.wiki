@@ -1,7 +1,7 @@
 ## Top-Level Config & Data
 
 ```js
-oddslingers.poker/
+poker-game/
     env/
         dev.env       // defaults for each environment
         beta.env

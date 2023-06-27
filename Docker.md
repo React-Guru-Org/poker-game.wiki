@@ -61,7 +61,7 @@ There are many ways for creating volumes. We are going to create a volume for ea
 # Create a volume called oddslingerspoker_data_vol
 docker volume create --driver local \
       --opt type=none \
-      --opt device=/opt/oddslingers.poker/data \
+      --opt device=/opt/poker-game/data \
       --opt o=bind \
       oddslingerspoker_data_vol
 ```
@@ -79,61 +79,61 @@ Execute these commands one by one to create the other volumes:
 # Create a volume called oddslingerspoker_core_vol
 docker volume create --driver local \
       --opt type=none \
-      --opt device=/opt/oddslingers.poker/core \
+      --opt device=/opt/poker-game/core \
       --opt o=bind \
       oddslingerspoker_core_vol
 # Create a volume called oddslingerspoker_certs_vol
 docker volume create --driver local \
       --opt type=none \
-      --opt device=/opt/oddslingers.poker/data/certs \
+      --opt device=/opt/poker-game/data/certs \
       --opt o=bind \
       oddslingerspoker_certs_vol
 # Create a volume called oddslingerspoker_nginx_vol
 docker volume create --driver local \
       --opt type=none \
-      --opt device=/opt/oddslingers.poker/etc/nginx \
+      --opt device=/opt/poker-game/etc/nginx \
       --opt o=bind \
       oddslingerspoker_nginx_vol
 # Create a volume called oddslingerspoker_postgres_vol
 docker volume create --driver local \
       --opt type=none \
-      --opt device=/opt/oddslingers.poker/data/postgres \
+      --opt device=/opt/poker-game/data/postgres \
       --opt o=bind \
       oddslingerspoker_postgres_vol
 # Create a volume called oddslingerspoker_redis_vol
 docker volume create --driver local \
       --opt type=none \
-      --opt device=/opt/oddslingers.poker/data/redis \
+      --opt device=/opt/poker-game/data/redis \
       --opt o=bind \
       oddslingerspoker_redis_vol
 # Create a volume called oddslingerspoker_yacron_vol
 docker volume create --driver local \
       --opt type=none \
-      --opt device=/opt/oddslingers.poker/etc/yacron \
+      --opt device=/opt/poker-game/etc/yacron \
       --opt o=bind \
       oddslingerspoker_yacron_vol
 # Create a volume called oddslingerspoker_js_vol
 docker volume create --driver local \
       --opt type=none \
-      --opt device=/opt/oddslingers.poker/core/js \
+      --opt device=/opt/poker-game/core/js \
       --opt o=bind \
       oddslingerspoker_js_vol
 # Create a volume called oddslingerspoker_static_vol
 docker volume create --driver local \
       --opt type=none \
-      --opt device=/opt/oddslingers.poker/core/static \
+      --opt device=/opt/poker-game/core/static \
       --opt o=bind \
       oddslingerspoker_static_vol
 # Create a volume called oddslingerspoker_nodemodules_vol
 docker volume create --driver local \
       --opt type=none \
-      --opt device=/opt/oddslingers.poker/core/js/node_modules \
+      --opt device=/opt/poker-game/core/js/node_modules \
       --opt o=bind \
       oddslingerspoker_nodemodules_vol
 # Create a volume called oddslingerspoker_dumps_vol
 docker volume create --driver local \
       --opt type=none \
-      --opt device=/opt/oddslingers.poker/core/dumps \
+      --opt device=/opt/poker-game/core/dumps \
       --opt o=bind \
       oddslingerspoker_dumps_vol
 ```
@@ -192,8 +192,8 @@ redis:5-alpine --appendonly yes
 # Create nginx service container
 docker run -tid \
 -v oddslingerspoker_nginx_vol:/etc/nginx \
--v oddslingerspoker_certs_vol:/opt/oddslingers.poker/data/certs \
--v oddslingerspoker_core_vol:/opt/oddslingers.poker/core \
+-v oddslingerspoker_certs_vol:/opt/poker-game/data/certs \
+-v oddslingerspoker_core_vol:/opt/poker-game/core \
 --network oddslingers_network \
 -p 80:80 -p 443:443 \
 --link django \
@@ -206,10 +206,10 @@ When these services are running you can begin to use oddslingers by running a dj
 ```bash
 # Create django service container
 docker run -tid \
--v oddslingerspoker_data_vol:/opt/oddslingers.poker/data \
--v oddslingerspoker_core_vol:/opt/oddslingers.poker/core \
+-v oddslingerspoker_data_vol:/opt/poker-game/data \
+-v oddslingerspoker_core_vol:/opt/poker-game/core \
 --network oddslingers_network \
--w /opt/oddslingers.poker/core/ \
+-w /opt/poker-game/core/ \
 --env ODDSLINGERS_ENV=DEV --env POSTGRES_HOST=postgres --env REDIS_HOST=redis \
 --env-file .env --env-file .secrets.env \
 --expose 8000 \
@@ -226,10 +226,10 @@ Next, it is possible run the other containers for dramatiq, yacron and webpack:
 ```bash
 # Create dramatiq service container
 docker run -tid \
--v oddslingerspoker_data_vol:/opt/oddslingers.poker/data \
--v oddslingerspoker_core_vol:/opt/oddslingers.poker/core \
+-v oddslingerspoker_data_vol:/opt/poker-game/data \
+-v oddslingerspoker_core_vol:/opt/poker-game/core \
 --network oddslingers_network \
--w /opt/oddslingers.poker/core/ \
+-w /opt/poker-game/core/ \
 --entrypoint nice \
 --env ODDSLINGERS_ENV=DEV --env POSTGRES_HOST=postgres --env REDIS_HOST=redis \
 --env-file .env --env-file .secrets.env \
@@ -238,22 +238,22 @@ docker run -tid \
 
 # Create yacron service container
 docker run -tid \
--v oddslingerspoker_data_vol:/opt/oddslingers.poker/data \
--v oddslingerspoker_core_vol:/opt/oddslingers.poker/core \
--v oddslingerspoker_yacron_vol:/opt/oddslingers.poker/etc/yacron \
+-v oddslingerspoker_data_vol:/opt/poker-game/data \
+-v oddslingerspoker_core_vol:/opt/poker-game/core \
+-v oddslingerspoker_yacron_vol:/opt/poker-game/etc/yacron \
 --network oddslingers_network \
--w /opt/oddslingers.poker/core/ \
+-w /opt/poker-game/core/ \
 --entrypoint yacron \
 --env ODDSLINGERS_ENV=DEV --env POSTGRES_HOST=postgres --env REDIS_HOST=redis \
 --env-file .env --env-file .secrets.env \
---name yacron oddslingers:django_base -c /opt/oddslingers.poker/etc/yacron/oddslingers-dev.yaml
+--name yacron oddslingers:django_base -c /opt/poker-game/etc/yacron/oddslingers-dev.yaml
 
 # Create webpack service container
 docker run -tid \
--v oddslingerspoker_js_vol:/opt/oddslingers.poker/core/js \
--v oddslingerspoker_static_vol:/opt/oddslingers.poker/core/static \
+-v oddslingerspoker_js_vol:/opt/poker-game/core/js \
+-v oddslingerspoker_static_vol:/opt/poker-game/core/static \
 -v oddslingerspoker_nodemodules_vol:/src/node_modules \
--v oddslingerspoker_dumps_vol:/opt/oddslingers.poker/core/dumps \
+-v oddslingerspoker_dumps_vol:/opt/poker-game/core/dumps \
 --env ODDSLINGERS_ENV=DEV\
 --env-file .env --env-file .secrets.env \
 --name webpack oddslingers:webpack sh -c "(webpack --mode development --watch --info-verbosity verbose & node-sass-chokidar --watch scss/ -o ../static/css 2>&1  &)| cat"

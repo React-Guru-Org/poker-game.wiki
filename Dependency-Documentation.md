@@ -32,8 +32,8 @@
         - https://facebook.github.io/react/tutorial/tutorial.html
 
     - redux-time
-        - https://github.com/Monadical-SAS/redux-time
-        - https://monadical-sas.github.io/redux-time/#documentation
+        - https://github.com/React-Guru-Org/redux-time
+        - https://React-Guru-Org.github.io/redux-time/#documentation
         
     - react-bootstrap
         - https://react-bootstrap.github.io/components.html

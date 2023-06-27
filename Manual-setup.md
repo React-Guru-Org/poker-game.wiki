@@ -50,21 +50,21 @@ npm install --global npm yarn
 ```bash
 # Install Python dependencies
 export PIPENV_VENV_IN_PROJECT="enabled"
-cd /opt/oddslingers.poker/core
+cd /opt/poker-game/core
 pipenv install --dev
 ln -s .venv venv
 ```
 
 ```bash
 # Install JS dependencies
-cd /opt/oddslingers.poker/core/js
+cd /opt/poker-game/core/js
 yarn install
 ```
 
 ## Initializing the database
 
 ```bash
-cd /opt/oddslingers.poker
+cd /opt/poker-game
 cp env/secrets.env.default env/secrets.env
 
 # Then edit this values in env/secrets.env:
@@ -74,35 +74,35 @@ POSTGRES_PASSWORD=<some secure password here>
 # you can generate a secure password with `openssl rand -base64 14`
 ```
 ```bash
-mkdir -p "/opt/oddslingers.poker/data/postgres"
+mkdir -p "/opt/poker-game/data/postgres"
 
 # On Ubuntu, we must run everything as the postgres user
 # (skip these two commands on macOS)
-sudo chown -R postgres:postgres "/opt/oddslingers.poker/data/postgres"
+sudo chown -R postgres:postgres "/opt/poker-game/data/postgres"
 sudo -u postgres bash
 
 # Then create the database and its user
-source "/opt/oddslingers.poker/env/secrets.env"
-initdb -D "/opt/oddslingers.poker/data/postgres"
-pg_ctl -D "/opt/oddslingers.poker/data/postgres" start
+source "/opt/poker-game/env/secrets.env"
+initdb -D "/opt/poker-game/data/postgres"
+pg_ctl -D "/opt/poker-game/data/postgres" start
 psql postgres -c "CREATE USER $POSTGRES_USER WITH PASSWORD '$POSTGRES_PASSWORD';"
 psql postgres -c "CREATE DATABASE $POSTGRES_DB OWNER $POSTGRES_USER;"
 psql postgres -c "GRANT ALL PRIVILEGES ON DATABASE $POSTGRES_DB TO $POSTGRES_USER;"
 psql postgres -c "ALTER USER $POSTGRES_DB CREATEDB;"
 
-pg_ctl -D "/opt/oddslingers.poker/data/postgres" stop
+pg_ctl -D "/opt/poker-game/data/postgres" stop
 ```
 
 ## Run initial migrations and create Django admin user
 
 ```bash
-mkdir -p "/opt/oddslingers.poker/data/logs"
+mkdir -p "/opt/poker-game/data/logs"
 # Run Supervisord and start Postgres and Redis (w/ mac-dev.conf on macOS hosts)
-supervisord -c "/opt/oddslingers.poker/etc/supervisor/ubuntu-dev.conf"
-supervisorctl start oddslingers.poker:postgres
-supervisorctl start oddslingers.poker:redis
+supervisord -c "/opt/poker-game/etc/supervisor/ubuntu-dev.conf"
+supervisorctl start poker-game:postgres
+supervisorctl start poker-game:redis
 
-cd /opt/oddslingers.poker/core
+cd /opt/poker-game/core
 pipenv shell
 ./manage.py migrate
 ./manage.py createsuperuser
@@ -130,7 +130,7 @@ ssl oddslingers.l openssl
 ## Start oddslingers
 ```bash
 # For Bash: add this line to ~/.bashrc or ~/.bash_profile
-PATH=/opt/oddslingers.poker/bin:./node_modules/.bin:$PATH
+PATH=/opt/poker-game/bin:./node_modules/.bin:$PATH
 
 oddslingers start
 

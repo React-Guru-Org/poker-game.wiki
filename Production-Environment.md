@@ -1,6 +1,6 @@
 ## Docker environment
 
-If your environment is docker see [Production management commands for docker](https://github.com/Monadical-SAS/oddslingers.poker/wiki/Production-management-commands-for-docker)
+If your environment is docker see [Production management commands for docker](https://github.com/React-Guru-Org/poker-game/wiki/Production-management-commands-for-docker)
 
 ## Deploying
 
@@ -12,7 +12,7 @@ If your environment is docker see [Production management commands for docker](ht
 # oddslingers-server help
 Usage:
    -h | --help         See a list of all functions
-   function [args]     Run a function (funcs are defined in /opt/oddslingers.poker/bin/oddslingers-server.fish)
+   function [args]     Run a function (funcs are defined in /opt/poker-game/bin/oddslingers-server.fish)
 
 Functions:
    start               Start all production services
@@ -62,12 +62,12 @@ Functions:
 
 ## Important locations
 
- - repo: `/opt/oddslingers.poker`
- - config: `/opt/oddslingers.poker/env`
+ - repo: `/opt/poker-game`
+ - config: `/opt/poker-game/env`
  - bin: `/opt/oddslingers,poker/bin` is added to `$PATH`
- - etc: files in `/etc` are symlinked to `/opt/oddslingers.poker/etc/`
- - data: `/data` is symlinked to  `/opt/oddslingers.poker/data`
-	- logs/ (`/var/log/oddslingers.poker` is symlinked to `data/logs`)
+ - etc: files in `/etc` are symlinked to `/opt/poker-game/etc/`
+ - data: `/data` is symlinked to  `/opt/poker-game/data`
+	- logs/ (`/var/log/poker-game` is symlinked to `data/logs`)
 	- database/ (`/var/lib/postgresql/10/main/` is symlinked to `data/database`)
 	- redis/
 	- debug_dumps/
@@ -96,7 +96,7 @@ supervisorctl restart blitzka-django:django-http-worker
 
 For a full list of available services and their configs, see `etc/supervisor/<server-name>.conf`.
 
-To view the logs for a service and see why it has errors, see `/opt/oddslingers.poker/data/logs/<service-name>.log`
+To view the logs for a service and see why it has errors, see `/opt/poker-game/data/logs/<service-name>.log`
 
 ### Backup
 
